@@ -83,3 +83,14 @@ dialog img{max-width:min(86vw,1100px);max-height:86vh}
 #whatsnew .rel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px}#whatsnew .rel.cur{border-color:var(--acc);box-shadow:0 6px 18px #f0971a1f}
 #whatsnew h3{font-family:Samir,serif;font-weight:400;font-size:26px;margin:0}#whatsnew h4{margin:10px 0 2px}#whatsnew .rd{color:var(--mut);font-size:14px}#whatsnew p{margin:6px 0}#whatsnew ul{margin:6px 0;padding-inline-start:22px}
 .newtag{background:var(--acc);color:#1b1200;border-radius:999px;padding:1px 10px;font-size:13px;font-family:Mohanad,sans-serif;vertical-align:middle}
+
+#whatsnew details.rel{padding:0}#whatsnew summary{cursor:pointer;padding:12px 18px;font-size:18px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#whatsnew summary::-webkit-details-marker{display:none}
+#whatsnew summary::before{content:"◂";color:var(--blue);transition:transform .15s}#whatsnew details[open] summary::before{transform:rotate(-90deg)}
+#whatsnew summary b{font-family:Samir,serif;font-weight:400;font-size:24px}#whatsnew .rb{padding:0 18px 12px;border-top:1px dashed var(--line)}
+
+.ytv{margin-top:22px}.ytv h3{font-family:Samir,serif;font-weight:400;font-size:24px;margin:0 0 10px}
+.yframe{position:relative;max-width:760px;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #0b3d6826}
+.yframe button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}.yframe img{width:100%;height:100%;object-fit:cover;display:block}
+.yframe .play{position:absolute;inset:0;margin:auto;width:76px;height:54px;background:#f00;border-radius:14px}.yframe .play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;transform:translateX(3px)}
+.yframe iframe{width:100%;height:100%;border:0;display:block}
+.ytv .ytbtn{margin-inline-start:0}
