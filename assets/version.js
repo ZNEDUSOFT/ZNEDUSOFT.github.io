@@ -29,24 +29,24 @@
       var out=document.getElementById('notes');
       if(box&&out){
         out.innerHTML=list.map(function(x,i){
-          return '<article class="rel'+(i?'':' cur')+'"><h3>'+esc(x.tag_name)+(i?'':' <small class="newtag">الأحدث</small>')+'</h3>'+(x.published_at?'<div class="rd">نُشر في '+esc(fmt(x.published_at))+'</div>':'')+(x.body&&x.body.trim()?md(x.body):'<p class="rd">لا توجد ملاحظات لهذا الإصدار.</p>')+'</article>';
+          return '<details class="rel'+(i?'':' cur')+'"><summary><b>'+esc(x.tag_name)+'</b>'+(i?'':' <small class="newtag">الأحدث</small>')+(x.published_at?' <span class="rd">· '+esc(fmt(x.published_at))+'</span>':'')+'</summary><div class="rb">'+(x.body&&x.body.trim()?md(x.body):'<p class="rd">لا توجد ملاحظات لهذا الإصدار.</p>')+'</div></details>';
         }).join('');
         box.hidden=false;
         if(location.hash==='#whatsnew') box.scrollIntoView();
       }
     }
   }
-  function go(repo){
-    var key='rels:'+repo;
+  function go(repo,since){
+    var key='rels3:'+repo+':'+(since||'');
     try{var c=JSON.parse(sessionStorage.getItem(key)||'null'); if(c&&Date.now()-c.t<TTL){run(c.l,repo);return;}}catch(e){}
-    fetch('https://api.github.com/repos/'+repo+'/releases?per_page=6',{headers:{'Accept':'application/vnd.github+json'}})
+    fetch('https://api.github.com/repos/'+repo+'/releases?per_page=12',{headers:{'Accept':'application/vnd.github+json'}})
       .then(function(x){return x.ok?x.json():null}).then(function(a){
         if(!a) return;
-        var l=a.filter(function(x){return !x.draft&&!x.prerelease;}).slice(0,5).map(function(x){return {tag_name:x.tag_name,published_at:x.published_at,html_url:x.html_url,body:x.body||''};});
+        var l=a.filter(function(x){return !x.draft&&!x.prerelease&&(!since||(x.published_at&&x.published_at.slice(0,10)>=since));}).slice(0,10).map(function(x){return {tag_name:x.tag_name,published_at:x.published_at,html_url:x.html_url,body:x.body||''};});
         try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),l:l}));}catch(e){}
         run(l,repo);
       }).catch(function(){});
   }
   var seen={};
-  document.querySelectorAll('[data-repo]').forEach(function(e){var r=e.dataset.repo; if(!seen[r]){seen[r]=1;go(r);}});
+  document.querySelectorAll('[data-repo]').forEach(function(e){var r=e.dataset.repo; if(!seen[r]){seen[r]=1;go(r,e.dataset.since||'');}});
 })();
