@@ -68,3 +68,8 @@ h1,h2,h3,.brand,.card>b{font-family:Samir,serif;font-weight:400}
 #whatsnew details.rel{padding:0}#whatsnew summary{cursor:pointer;padding:12px 18px;font-size:18px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#whatsnew summary::-webkit-details-marker{display:none}
 #whatsnew summary::before{content:"◂";color:var(--blue);transition:transform .15s}#whatsnew details[open] summary::before{transform:rotate(-90deg)}
 #whatsnew summary b{font-family:Samir,serif;font-weight:400;font-size:24px}#whatsnew .rb{padding:0 18px 12px;border-top:1px dashed var(--line)}
+
+#whatsnew summary b{font-family:Mohanad,"Segoe UI",sans-serif;font-weight:800;font-size:21px;direction:ltr;unicode-bidi:isolate}
+.brand{white-space:nowrap}
+@media(max-width:700px){.nav .wrap{flex-wrap:wrap;justify-content:center}.brand{font-size:16px}.nav nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}.nav nav a{margin:0!important;font-size:14px}.navfb{margin:0!important}}
+html,body{overflow-x:hidden}

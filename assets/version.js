@@ -36,13 +36,15 @@
       }
     }
   }
+  function vn(t){return (String(t).match(/\d+/g)||[]).map(Number);}
+  function cmp(a,b){var x=vn(a),y=vn(b);for(var i=0;i<Math.max(x.length,y.length);i++){var d=(x[i]||0)-(y[i]||0);if(d)return d;}return 0;}
   function go(repo,since){
-    var key='rels3:'+repo+':'+(since||'');
+    var key='rels4:'+repo+':'+(since||'');
     try{var c=JSON.parse(sessionStorage.getItem(key)||'null'); if(c&&Date.now()-c.t<TTL){run(c.l,repo);return;}}catch(e){}
     fetch('https://api.github.com/repos/'+repo+'/releases?per_page=12',{headers:{'Accept':'application/vnd.github+json'}})
       .then(function(x){return x.ok?x.json():null}).then(function(a){
         if(!a) return;
-        var l=a.filter(function(x){return !x.draft&&!x.prerelease&&(!since||(x.published_at&&x.published_at.slice(0,10)>=since));}).slice(0,10).map(function(x){return {tag_name:x.tag_name,published_at:x.published_at,html_url:x.html_url,body:x.body||''};});
+        var l=a.filter(function(x){return !x.draft&&!x.prerelease&&(!since||(x.published_at&&x.published_at.slice(0,10)>=since));}).sort(function(x,y){return cmp(y.tag_name,x.tag_name)||(y.published_at>x.published_at?1:-1);}).slice(0,10).map(function(x){return {tag_name:x.tag_name,published_at:x.published_at,html_url:x.html_url,body:x.body||''};});
         try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),l:l}));}catch(e){}
         run(l,repo);
       }).catch(function(){});
