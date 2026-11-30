@@ -94,3 +94,8 @@ dialog img{max-width:min(86vw,1100px);max-height:86vh}
 .yframe .play{position:absolute;inset:0;margin:auto;width:76px;height:54px;background:#f00;border-radius:14px}.yframe .play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff;transform:translateX(3px)}
 .yframe iframe{width:100%;height:100%;border:0;display:block}
 .ytv .ytbtn{margin-inline-start:0}
+
+#whatsnew summary b{font-family:Mohanad,"Segoe UI",sans-serif;font-weight:800;font-size:21px;direction:ltr;unicode-bidi:isolate}
+.brand{white-space:nowrap}
+@media(max-width:700px){.nav .wrap{flex-wrap:wrap;justify-content:center}.brand{font-size:16px}.nav nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px}.nav nav a{margin:0!important;font-size:14px}.navfb{margin:0!important}}
+html,body{overflow-x:hidden}
