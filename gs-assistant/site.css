@@ -106,3 +106,11 @@ html,body{overflow-x:hidden}
 .dlbox{background:#fff;border:2px solid #f3d58a;border-radius:20px;padding:20px 24px;text-align:center}
 .dlbox .dlrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}.dlnote{margin:8px 0;color:var(--ink)}
 #download{scroll-margin-top:80px}
+
+#whatsnew .rb h3{font-family:Mohanad,"Segoe UI",sans-serif;font-size:20px;margin:12px 0 4px;color:var(--ink)}
+#whatsnew .rb h4{font-family:Samir,serif;font-weight:400;font-size:28px;color:var(--blue);margin:16px 0 4px;border-bottom:2px solid #f3d58a;padding-bottom:2px}
+#whatsnew .rb h5{font-family:Samir,serif;font-weight:400;font-size:22px;color:#b36200;margin:12px 0 2px}
+#whatsnew .rb ul ul{margin:2px 0 4px}
+
+.morerel{display:block;margin:14px auto 10px;background:#fff;border:2px solid var(--blue);color:var(--blue);font:inherit;font-weight:800;border-radius:999px;padding:9px 26px;cursor:pointer}.morerel:hover{background:#eaf3fd}
+.oldrels[hidden]{display:none}
